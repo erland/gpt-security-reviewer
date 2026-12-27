@@ -4,75 +4,89 @@ project:
   name: Säkerhetsgranskaren för IT-stöd
 plan:
   path: docs/development-plan.md
-  total_steps: 6
+  total_steps: 7
 progress:
   current_phase: maintenance
-  current_step: 6
-  last_completed_step: 6
+  current_step: 7
+  last_completed_step: 7
   completed_steps:
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
-    - 6
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
   skipped_steps: []
   inserted_steps:
-    - 6
+  - 6
 state:
-  overall: pass
+  overall: warning
   blocking_issues: []
-  warnings: []
+  warnings:
+  - Canonical lint GP504; GitHub CI, release and host acceptance pending
 validation:
   last_result: pass
-  details: Full security/report regression, stateful robustness evals, Chat/Custom/OpenCode/OpenAI Plugin builds, runtime parity, release readiness, project hygiene, workflow parity and reproducible release delivery are covered by the final CI/release-smoke gates.
+  details: Local deterministic canonical and domain gates passed; GP504 warning, live
+    host tests pending.
 project_hygiene:
   last_result: pass
-  details: dist/ versionshanterar endast .gitkeep; genererade releaseartefakter byggs i CI/release.
+  details: dist/ versionshanterar endast .gitkeep; genererade releaseartefakter byggs
+    i CI/release.
 release:
-  state: ready
+  state: pending
   artifacts:
-    - project_zip
-    - chat_zip
-    - claude_project_zip
-    - claude_skills_zip
-    - opencode_zip
-    - plugin_zip
-    - sha256_checksums
-    - delivery_manifest
-  note: Historical maintenance release has been superseded by canonical 1.6.33; published release still requires verification.
+  - project_zip
+  - chat_zip
+  - claude_project_zip
+  - claude_skills_zip
+  - opencode_zip
+  - plugin_zip
+  - sha256_checksums
+  - delivery_manifest
+  - claude_plugin_zip
+  - engine_zip
+  note: 1.8.0 candidate; CI and published release pending
 next_step:
-  recommended: null
-  title: Maintenance
-  reason: Alla migrationssteg 1–6 är implementerade; OpenAI Plugin ingår i runtime parity och releaseleveransen.
+  recommended: github_ci
+  title: Verify GitHub CI and release
+  reason: Local build and gates passed; live host and actual release remain
 resume:
   supported: true
   required_files:
-    - gpt-project.yaml
-    - project-status.yaml
-    - docs/development-plan.md
-    - STATUS.md
-    - PROJECT.md
-  human_readable_status: Migreringen är klar. OpenAI Plugin är aktiv som equivalent_runtime_dependent peer runtime och projektet är i maintenance-läge.
-
-# Parallel forward migration; legacy validated maintenance status above is retained.
+  - gpt-project.yaml
+  - project-status.yaml
+  - docs/development-plan.md
+  - STATUS.md
+  - PROJECT.md
+  human_readable_status: 1.7.1 migration locally verified; CI, public release and
+    host acceptance pending.
 migration_1_6_33:
   stage: canonical_ci_green_release_pending
   status: in_progress
   architecture_decision: docs/skill-architecture-decision.md
   completed:
-    - repository_inventory
-    - skill_architecture_decision
-    - canonical_source_transformation
-    - five_target_project_model
-    - original_engine_ci_validated
-    - canonical_release_workflow_migrated
-    - legacy_build_scripts_removed
-    - custom_gpt_resources_removed
-    - status_documentation_refreshed
-    - final_ci_green_40574706704
+  - repository_inventory
+  - skill_architecture_decision
+  - canonical_source_transformation
+  - five_target_project_model
+  - original_engine_ci_validated
+  - canonical_release_workflow_migrated
+  - legacy_build_scripts_removed
+  - custom_gpt_resources_removed
+  - status_documentation_refreshed
+  - final_ci_green_40574706704
   remaining:
-    - resource_closure_audit
-    - release_review
+  - resource_closure_audit
+  - release_review
   release_ready: false
-  next_action: Inspect generated Skill resource closure and validate the published release workflow before merging.
+  next_action: Inspect generated Skill resource closure and validate the published
+    release workflow before merging.
+migration_1_7_1:
+  status: local_verified
+  engine_version: 1.7.1
+  release_ready: false
+  remaining:
+  - github_ci
+  - published_release
+  - host_acceptance

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0] - 2026-12-27
+
+- Migrerat till GPT Byggaren 1.7.1 med sex aktiva runtime-mål inklusive Claude Plugin.
+- Rapport-Engine paketeras kanoniskt med verifierade resurser och exekverbart självtest; samma rapportlogik och integrity gate.
+- CI och release använder versionslåst motor, åtta ZIP-arkiv och verifierade checksummor; inga Custom GPT-distributioner.
+- Värdacceptans och publicerad release återstår.
+
 ## [0.1.0-rc.1] - 2026-08-29
 
 ### Added

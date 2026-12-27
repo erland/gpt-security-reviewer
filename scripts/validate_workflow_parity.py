@@ -62,7 +62,7 @@ for token in [
         errors.append(f"{token} must execute before release upload")
 for token in ["security-reviewer-project-", "security-reviewer-chat-",
               "security-reviewer-plugin-", "security-reviewer-claude-project-",
-              "security-reviewer-claude-skills-", "security-reviewer-opencode-",
+              "security-reviewer-claude-skills-", "security-reviewer-claude-plugin-", "security-reviewer-engine-", "security-reviewer-opencode-",
               "SHA256SUMS.txt", "DELIVERY-MANIFEST.json"]:
     if token not in release[upload:]:
         errors.append(f"Release missing canonical artifact: {token}")

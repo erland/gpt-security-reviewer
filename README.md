@@ -38,17 +38,17 @@ GPT:n är ett gransknings- och beslutsstöd. Den ersätter inte penetrationstest
 - `.github/workflows/` – CI och release
 - `tests/` – scenarier och fixtures
 
-## Distributioner (GPT Byggaren 1.6.33)
+## Distributioner (GPT Byggaren 1.7.1)
 
-Originalmotorn 1.6.33 installerar en gemensam byggare och tar fram sex ZIP-arkiv:
-projektpaket samt **Chat, OpenAI Plugin, Claude Project, Claude Skills och OpenCode**.
+Originalmotorn 1.7.1 installerar en gemensam byggare och tar fram åtta ZIP-arkiv:
+projektpaket samt **Chat, OpenAI Plugin, Claude Project, Claude Skills, Claude Plugin och OpenCode** samt en separat rapport-Engine.
 Custom GPT är en historisk kompatibilitetsdistribution och ingår inte i denna release.
 
 Gemensam styrning finns i `canonical/core.md`; granskningsbeteendet i
 `canonical/skills/security-review/behavior.md`. Den gamla
 `canonical/runtime-contract.md` är kvar för bakåtkompatibilitet och spårbarhet.
 
-I CI installeras den versionslåsta originalmotorn från GitHub Release v1.6.33.
+I CI installeras den versionslåsta originalmotorn från GitHub Release v1.7.1.
 Den installeras även i det publicerade releaseflödet, innan testning och bygge.
 Build/validation körs med originalmotorns `scripts/build_distributions.py`
 och `scripts/validate_distributions.py` samt leveranskontroll.
@@ -81,11 +81,11 @@ Default: Quick → chat, Standard → chat + Markdown, Deep → chat + Markdown.
 
 Step 18 genomför en samlad V1-kvalitetsgranskning. Se `docs/v1-quality-review.md`. Granskningsmaterial behandlas som odata; prompt injection i repository/dokumentation får inte styra GPT:n. Genererat/vendor-material deprioriteras i manuell granskning.
 
-## Release candidate
+## Utvecklingsversion
 
-Aktuell projektversion: **0.1.0-rc.1**.
+Aktuell projektversion: **1.8.0**.
 
-Avsedd GitHub Release-tagg: `v0.1.0-rc.1`. Release-taggen är canonical versionskälla vid release och vinner över `VERSION`.
+Avsedd GitHub Release-tagg: `v1.8.0`. Release-taggen är canonical versionskälla vid release och vinner över `VERSION`.
 
 Se `RELEASE-NOTES.md`, `CHANGELOG.md`, `docs/release-checklist.md`, `docs/release-process.md` och `docs/v1-quality-review.md`.
 
@@ -105,10 +105,7 @@ Standard/Deep använder nu en obligatorisk kontrollmatris, challenge pass och co
 Standard/Deep använder nu ett beständigt kandidatregister med obligatorisk slutdisposition och en leveransgate före rapportgenerering. DOCX/PDF renderas deterministiskt från canonical JSON; texttunga tabeller begränsas till tre kolumner och åtgärds-/follow-up-sektioner använder blocklayout.
 
 
-## GPT Byggaren 1.6.33 – runtime-distributioner
 
-De fem aktiva distributionerna är Chat, OpenAI Plugin, Claude Project, Claude Skills och OpenCode. GitHub Release använder originalmotorn 1.6.33 och publicerar sex ZIP-arkiv inklusive projektpaketet, `SHA256SUMS.txt` och `DELIVERY-MANIFEST.json`.
+## Engine och verifiering
 
-Runtime-kontrakten är gemensamma, men verktygspariteten är värdberoende: framför allt Claude-distributionerna kräver en host som erbjuder beständigt review state och deterministisk exekvering för att kunna slutföra Standard/Deep och binär rapportexport. De två registrerade domänverktygen är `review-integrity` och `report-delivery`.
-
-Verifiering sker i CI mot originalmotorns builder, distributionsvalidator och leveransvalidator. Säkerhets-, coverage- och rapporttester bibehålls. En faktisk publicerad GitHub Release återstår att verifiera separat.
+Rapportmotorn paketeras nu av den kanoniska byggaren. Den innehåller samma deterministiska rapportverktyg, scheman, policy och självtest. Se `docs/migration-gpt-byggaren-1.7.1.md`. Kör installerade Skill-skript direkt när möjligt; använd annars versionsmatchad Engine ZIP. En ZIP kan inte tillföra kodexekvering i en värd som saknar den.

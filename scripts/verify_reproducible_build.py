@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the six canonical archives twice and compare SHA-256 outputs."""
+"""Rebuild the eight canonical archives twice and compare SHA-256 outputs."""
 from pathlib import Path
 import hashlib
 import os
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 version = (os.environ.get("RELEASE_VERSION") or (ROOT / "VERSION").read_text(encoding="utf-8").strip()).lstrip("v")
 names = [f"security-reviewer-{target}-{version}.zip" for target in
-         ("project", "chat", "plugin", "claude-project", "claude-skills", "opencode")]
+         ("project", "chat", "plugin", "claude-project", "claude-skills", "claude-plugin", "opencode", "engine")]
 names += ["SHA256SUMS.txt", "DELIVERY-MANIFEST.json"]
 
 

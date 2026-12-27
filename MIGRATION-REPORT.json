@@ -1,0 +1,2247 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1.",
+      "Required executable tools are not automatically realized by Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state.",
+      "Provide a supported host integration or keep Plugin suitability reduced."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/fbb4e9ffaae8/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "no_changes",
+    "previously_enabled": false,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Previously enabled runtimes require independent parity review",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/common/api-security.md",
+        "knowledge/common/application-security.md",
+        "knowledge/common/architecture-security.md",
+        "knowledge/common/authentication.md",
+        "knowledge/common/authorization.md",
+        "knowledge/common/browser-security.md",
+        "knowledge/common/data-store-security.md",
+        "knowledge/common/defensive-reporting.md",
+        "knowledge/common/dependency-and-supply-chain.md",
+        "knowledge/common/deployment-security.md",
+        "knowledge/common/evidence-and-risk.md",
+        "knowledge/common/input-and-repository-hygiene.md",
+        "knowledge/common/input-output-and-injection.md",
+        "knowledge/common/java-backend-security.md",
+        "knowledge/common/logging-and-error-handling.md",
+        "knowledge/common/secrets-and-cryptography.md",
+        "knowledge/common/sensitive-data-and-privacy.md",
+        "knowledge/technologies/angular.md",
+        "knowledge/technologies/deployment-container-platform.md",
+        "knowledge/technologies/elasticsearch.md",
+        "knowledge/technologies/frontend-web.md",
+        "knowledge/technologies/java-jakarta.md",
+        "knowledge/technologies/oracle.md",
+        "knowledge/technologies/postgresql.md",
+        "knowledge/technologies/react.md",
+        "knowledge/technologies/relational-database.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_report_engine.py",
+        "scripts/deliver_report.py",
+        "scripts/export_report.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/plan_report_delivery.py",
+        "scripts/project_hygiene.py",
+        "scripts/render_chat_summary.py",
+        "scripts/render_report_confluence.py",
+        "scripts/render_report_docx.py",
+        "scripts/render_report_markdown.py",
+        "scripts/render_report_pdf.py",
+        "scripts/validate_audience_reporting.py",
+        "scripts/validate_binary_report_exports.py",
+        "scripts/validate_defensive_reporting.py",
+        "scripts/validate_model_robustness_evals.py",
+        "scripts/validate_multi_pass_review.py",
+        "scripts/validate_packaged_report_e2e.py",
+        "scripts/validate_packaged_report_tools.py",
+        "scripts/validate_project.py",
+        "scripts/validate_rc_readiness.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_report_engine.py",
+        "scripts/validate_report_exports.py",
+        "scripts/validate_report_layout.py",
+        "scripts/validate_report_model.py",
+        "scripts/validate_report_schema.py",
+        "scripts/validate_report_semantic_parity.py",
+        "scripts/validate_report_workflow.py",
+        "scripts/validate_review_integrity.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_system_overview.py",
+        "scripts/validate_tests.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/validate_workflows.py",
+        "scripts/verify_reproducible_build.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "existing_modern_plugin_requires_review",
+    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+  },
+  "apply": {
+    "result": "no_changes"
+  },
+  "engine_migration": {
+    "engine_required": true,
+    "engine_status": "canonical_packaged_and_locally_tested",
+    "engine_candidates": [
+      "scripts/build_report_engine.py",
+      "scripts/deliver_report.py",
+      "scripts/export_report.py",
+      "scripts/plan_report_delivery.py",
+      "scripts/project_hygiene.py",
+      "scripts/render_chat_summary.py",
+      "scripts/render_report_confluence.py",
+      "scripts/render_report_docx.py",
+      "scripts/render_report_markdown.py",
+      "scripts/render_report_pdf.py",
+      "scripts/validate_audience_reporting.py",
+      "scripts/validate_binary_report_exports.py",
+      "scripts/validate_defensive_reporting.py",
+      "scripts/validate_model_robustness_evals.py",
+      "scripts/validate_multi_pass_review.py",
+      "scripts/validate_packaged_report_e2e.py",
+      "scripts/validate_packaged_report_tools.py",
+      "scripts/validate_project.py",
+      "scripts/validate_rc_readiness.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_report_engine.py",
+      "scripts/validate_report_exports.py",
+      "scripts/validate_report_layout.py",
+      "scripts/validate_report_model.py",
+      "scripts/validate_report_schema.py",
+      "scripts/validate_report_semantic_parity.py",
+      "scripts/validate_report_workflow.py",
+      "scripts/validate_review_integrity.py",
+      "scripts/validate_runtime_parity.py",
+      "scripts/validate_system_overview.py",
+      "scripts/validate_tests.py",
+      "scripts/validate_workflow_parity.py",
+      "scripts/validate_workflows.py",
+      "scripts/verify_reproducible_build.py"
+    ],
+    "existing_engine_package": {
+      "detected": true,
+      "packager_scripts": [
+        "scripts/build_report_engine.py"
+      ],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": true,
+      "comparison": "replaced_by_canonical_engine_after_regression",
+      "integrity_verified": true,
+      "executable_verified": true,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": true,
+    "engine_selftest_verified": true,
+    "plugin_repair_status": "built_and_locally_tested",
+    "runtime_parity_status": "host_unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Verify host acceptance and published release"
+    ]
+  },
+  "canonical_build_upgrade": {
+    "status": "local_verified",
+    "runtime_target_upgrade": {
+      "status": "manually_normalized",
+      "runtime_target_contract": 2
+    },
+    "release_ready": false
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "a4222e7550565092486885b661d6d9b60796eea7f10eb2272791cb95860c520a",
+        "size": 8367,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "1f609c0129094c293dd9df990f8d0afa715a144f5b8b9085b94ef33b83370ed5",
+        "size": 7626,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "121d19ed8a71b5b2a210fdc42afc29e203b3276f5fa4571989cd933a65dd1e79",
+        "size": 64,
+        "candidate_roles": []
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "ab811e2fbc897ad2e9356e6fb6ddb5333f530b83a46aac3edf9a643e693e8d48",
+        "size": 1662,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "e44b82a1f8f6b6f867ed83bdf8948a7406f011058f2043621e684b103aa0eb55",
+        "size": 1703,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "7856a6ce419034d3cad9eb12981c4e838a84b969c658e4e412290821d4ab1b4e",
+        "size": 6033,
+        "candidate_roles": []
+      },
+      {
+        "path": "RELEASE-NOTES.md",
+        "sha256": "380667a7947bd77db959f456afffd7e805b15b1033d84eba9ad89d57499ca380",
+        "size": 2006,
+        "candidate_roles": []
+      },
+      {
+        "path": "START-HERE.md",
+        "sha256": "2039218be66588d8ef15678858b8840ea30d325a881e6d7e591691668822e30b",
+        "size": 907,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "cd98e929a6e6aa787d34c19484f05c94c83ffdd9c32707391776bb4c5f2c1520",
+        "size": 1638,
+        "candidate_roles": []
+      },
+      {
+        "path": "VERSION",
+        "sha256": "5c9c112fc83af1a2f8c196a676c8f81d1a28aab1ffe9bacd0e8265a150e2e20e",
+        "size": 11,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/assembly.json",
+        "sha256": "868284154b264ca4f411d4bd3cb6022fc00b28de5f04aa9ce4357d3e1b0ef00f",
+        "size": 828,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "canonical/core.md",
+        "sha256": "c088cf6949bfb1773633f8a10cce0372ed69278c654a2dd7d0a17f0600732ccd",
+        "size": 1870,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/defensive-reporting-contract.md",
+        "sha256": "9cbeb745fc54ee656938f4d9680271339e26046ac6c9e3ed47541afd9adf4b8e",
+        "size": 2922,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/multi-pass-review-contract.md",
+        "sha256": "1e88c4967b8bace0c0f01a3b5e136e43b6e7fc3bfc7cf584b3a87d8c49c18bd9",
+        "size": 4961,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/report-binary-export-contract.md",
+        "sha256": "223e5a7b5d09519db9e756c91ecc84c3fd30e2c5ffae54b0f7af07ef3a7603f1",
+        "size": 1454,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/report-delivery-policy.json",
+        "sha256": "ce016538351fb003e7fd3aa10bab6b4a92a6fa1b0e562d656662a1f466fb33d4",
+        "size": 559,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "canonical/report-delivery-workflow.md",
+        "sha256": "db376fd53f03d04eda543b74be05bb1fc54ffa42bf8588ffd30a70e61dafc8df",
+        "size": 1777,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/report-export-contract.md",
+        "sha256": "8c19a989fd3c767944d12efb0f2620b44b9b2555b94727af9017ce8112e88261",
+        "size": 1197,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/report-model.md",
+        "sha256": "4e241d652088ec7918c55a711359d2cd3545282fdf31fae8f930f4ffa57d9000",
+        "size": 6379,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/report-modes.md",
+        "sha256": "d804155b61222d6ceb77a6bab0c3def3121b029826de30d5983220f745537768",
+        "size": 793,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/reporting-contract.md",
+        "sha256": "b9f42ad18c131fab6f3ed5123b3afe72705244b920690ba643ab09308643d160",
+        "size": 4926,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/review-framework.md",
+        "sha256": "c4b6c960e64d06c7fbe5e8361ff4b185db61704a96c78c7ed33d1099be3f635a",
+        "size": 6937,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/runtime-contract.md",
+        "sha256": "00e888f3b938586f4d30cd08c0842bc2a0bc3b41063ae79b9d391bb7499afc5d",
+        "size": 4196,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/skills/security-review/behavior.md",
+        "sha256": "2754c6391bcb8c5f9b9c85e291f1645189bb63df08df491d82093a190e3ab9f8",
+        "size": 3610,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/workflow.md",
+        "sha256": "dde2ecc1a9f48e656035777290f00ce456b0c94dfcf432ef1881aa1940005ed9",
+        "size": 1996,
+        "candidate_roles": []
+      },
+      {
+        "path": "chat/README.md",
+        "sha256": "43e9bb2d669a8bab01ff7ed468c87d6d88cb36adfd8eaf100e9d4cb6a7efca30",
+        "size": 383,
+        "candidate_roles": []
+      },
+      {
+        "path": "chat/START-HERE.md",
+        "sha256": "9d68f0392de4e33b03d2409f5503ba41acddd9024ef9dbf49df204fd9e44abad",
+        "size": 1173,
+        "candidate_roles": []
+      },
+      {
+        "path": "chat/chat-package.json",
+        "sha256": "c7aa2ca22c09e3ca4445a61f25ce3246c5c71bdb97ceceb9a12f0442d746c55b",
+        "size": 447,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "conversation-starters/starters.md",
+        "sha256": "52f8760825e9c2653575e3a26448a2a91045be8698cb5af41dc3d5a6afbffdc4",
+        "size": 259,
+        "candidate_roles": []
+      },
+      {
+        "path": "docs/architecture.md",
+        "sha256": "f9378826ccb26afd9daa43daed21d209d95aa386e9f81885a858ca4f566376b9",
+        "size": 339,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/audience-oriented-reporting.md",
+        "sha256": "6e4245ad6ef3b1698db5e5c3c6c5ac8b25180f5350519d919e20f988023b316f",
+        "size": 958,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/candidate-finding-register.md",
+        "sha256": "a59b6366080d81fae803bb1210b526823b7c02548e836e77de303d8ccb342896",
+        "size": 691,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/chat-distribution.md",
+        "sha256": "da9b23938957f690c3b46e9764ffbc4fe2113965d64e282cffc764db00fbb4f0",
+        "size": 818,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/custom-gpt-distribution.md",
+        "sha256": "85015a1d83b645063c7807ff4cfc0f424270656c9f629a87ba4d9d4e50f98f44",
+        "size": 723,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/defensive-reporting.md",
+        "sha256": "d6bcbbfdded772f03a4e52163990c21c09f028bb97a91b1367a3bc74a6f79187",
+        "size": 616,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "28ecb5704e2e0d7e4118e8507894b8a1eb6a3168ee978ac6ba78de5919f10296",
+        "size": 3142,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/manual-review-decision-model.md",
+        "sha256": "170e453438d4a7e55a1bdff7c414460942a6c5a7f4bcb56ed77c65e9bb05d144",
+        "size": 1014,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-1.6.33-runtime-validation.md",
+        "sha256": "a262f1b6729f5915340665e29d353fa28c7d7d58014182711104ed7d8d47f324",
+        "size": 2415,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-final-audit-1.6.33.md",
+        "sha256": "d869c24e6ea68509bac3ebbc6fa1bee748db5b6149cc3f187dc70bdb692f3692",
+        "size": 3056,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-gpt-byggaren-1.6.33.md",
+        "sha256": "439df074e78d184c638c4f0d6d1df362ed3c54f5c4da84bf09c907726043be4f",
+        "size": 5397,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-step3-verification.md",
+        "sha256": "e277d763399ced4bf65f4fa638abd755f4964b86732eae0852c67895afad0307",
+        "size": 1983,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/modular-assembly-verification.md",
+        "sha256": "2bade700e72e1386edd4e2b9747f6b8fae378865f3b8f9790d247b44cc563a28",
+        "size": 2242,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/multi-pass-review.md",
+        "sha256": "86a9a4961924ebb011cfbb6d8f2f034bf75f4c5a3f577ba777d24b0932752d26",
+        "size": 1138,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/pdf-table-layout.md",
+        "sha256": "b865a7503448aaa5f7a9a3aa7c550f3a37d12812f330d1bdadac0d6909acef04",
+        "size": 1222,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-checklist.md",
+        "sha256": "08bd5206250352db62709f3bde91a924fad50967c769e92c3e1a846c33ceaa10",
+        "size": 1269,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-process.md",
+        "sha256": "1748558f02a10aea0a5ee20c51adb16d05de411c027f4e456e0d814e8257b174",
+        "size": 344,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/report-binary-exports.md",
+        "sha256": "ba1bcb9650b79de04cf50a785f0452787c2b521498538ea634eb10ed0a1d0096",
+        "size": 609,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/report-engine-runtime-decision.md",
+        "sha256": "4a59698ce6f7a72050f48fd64d395f72f32aa6af14e49301fc5dba9c2f128729",
+        "size": 2154,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/report-exports.md",
+        "sha256": "f767408294e501d975029780ac9212a547447895a8ef1b5a0fb2a27b131400a4",
+        "size": 349,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/report-workflow.md",
+        "sha256": "4b0962fcebc0ed19b34ca31865f5bac7b328ec2dde30e137bfd84acb613416d7",
+        "size": 492,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/reporting.md",
+        "sha256": "27e33547ecb529e28d92b1b7026e78c0aef4e229f2f1dc189b8d6a3d38fcd401",
+        "size": 178,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/review-model.md",
+        "sha256": "791826d5ac07d1d948adb4bfe752e0f9f77c33a72cc3417f27455775d8a5cfa2",
+        "size": 338,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/scope.md",
+        "sha256": "3af543e7eecd32b936b2b77cd54500be9c4693da857eb1c83154b2bb4b9bebbf",
+        "size": 687,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/skill-architecture-decision.md",
+        "sha256": "d870d37810518af44bdc9eae3224867fb8be1c44d2694e432453979251d0c98e",
+        "size": 5074,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/system-and-attack-surface-overview.md",
+        "sha256": "57237d1d78d26b1b0e0c4c772dbc7cdbfb5daa7999ef079cc3f11319c88fbbb2",
+        "size": 724,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/test-strategy.md",
+        "sha256": "04c4d5b210b2b7d65f423f953ce880c93acc6acf7fb357b6abcc2f771d2fbb63",
+        "size": 844,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/v1-quality-review.md",
+        "sha256": "e1e65a8926a7162d9db85c63ef9f707247080219c3d940646ddf1f82c73a2239",
+        "size": 1993,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "ba584e50f888dcfc8425fdef81a1a623ff5913d32d944b318f9516221e21bd5f",
+        "size": 13277,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/api-security.md",
+        "sha256": "b5b89afdce934cbcaece5179217118d78cf40be8daa30c0ddb8741d5474cb887",
+        "size": 1747,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/application-security.md",
+        "sha256": "311c4590278368cc8b801a0885c81464b311f068cd28b98df41b1e622efb7bef",
+        "size": 1288,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/architecture-security.md",
+        "sha256": "daa312566ccdc3b689543f195cbf85a0fda407bb33eff239677d30afb81f8243",
+        "size": 2680,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/authentication.md",
+        "sha256": "ab7281d2208e1d429f9034085acc616898670686a97b795102dcdb277df8ca46",
+        "size": 1873,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/authorization.md",
+        "sha256": "171c075a8a88fac505d70447d6d47a062eb4767ebdada38e3d2b2c5c1dff88e2",
+        "size": 1809,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/browser-security.md",
+        "sha256": "0ddb223bbdee6984a41dd969e9d565a633db60ef0fdab12b22ffda96fdbcede1",
+        "size": 953,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/data-store-security.md",
+        "sha256": "0291c73bc71a88ef438278b05bb32d890eab078088ca382bf6a1d29fa82bcf72",
+        "size": 1083,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/defensive-reporting.md",
+        "sha256": "4f4b84636c823f7e4384e38e4327a095185c1b4b7781c3260de71143df48cda2",
+        "size": 1819,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/dependency-and-supply-chain.md",
+        "sha256": "466780898526f166c53ee003c263dce6f72f251663fdc5708adab34f26dc0082",
+        "size": 1547,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/deployment-security.md",
+        "sha256": "859184ba97a16c53c21b28203471b5a3e903542684a90a029360617c3c8571e3",
+        "size": 995,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/evidence-and-risk.md",
+        "sha256": "8bc11249a979a411c70d90e94394ae76631408ff53f775e16d239893a5f43a75",
+        "size": 1548,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/input-and-repository-hygiene.md",
+        "sha256": "ba66d37c3f9262113efbe7a3ab5cab4084362ab3c7890b6e1f4c7dac985aefe0",
+        "size": 2824,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/input-output-and-injection.md",
+        "sha256": "cec2eddf6298e144aaa38aa04c995d322905ff4ad09c214850cba7388c7c5e88",
+        "size": 1544,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/java-backend-security.md",
+        "sha256": "a2c59abfbfd34f0350f0ab615669ac5a31accb39b9c4c16618f5df6ecf5df37e",
+        "size": 1153,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/logging-and-error-handling.md",
+        "sha256": "6c10bc84cc2e9c90148c5af8e426d31cb6d16a1bd4cab8be838efb2d278b9244",
+        "size": 1332,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/secrets-and-cryptography.md",
+        "sha256": "d5d19992d713712f3a843b728c3c096c52d3093e7921fb04395c4db390f0ae4f",
+        "size": 1573,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/common/sensitive-data-and-privacy.md",
+        "sha256": "dbc9fc9e954c89138c6afb3966c89b56706dca4c0c6c4204fcd522c245d4ddd9",
+        "size": 1233,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/angular.md",
+        "sha256": "e30dce652aa38abfb9640d49bc0797682793204718b66d4cbd51d6c8e39811b1",
+        "size": 2165,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/deployment-container-platform.md",
+        "sha256": "27ca34f93bb011d0bb925480b7b0e41a53423104785f37f37141f838d21726b4",
+        "size": 3558,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/elasticsearch.md",
+        "sha256": "ac8a49ef4a727c8086631a0b747b8aa9792814525def617592c7760d7c5295ef",
+        "size": 3659,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/frontend-web.md",
+        "sha256": "da91f9a543162ccd1bbc88a4cd515c48c5e21c4e72fe4eeb02a095fa6682ed4b",
+        "size": 2289,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/java-jakarta.md",
+        "sha256": "62b2fd873345c0155bdf624412ad9aa417a9f66f5e0d8ae3deea6d273d22c872",
+        "size": 7490,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/oracle.md",
+        "sha256": "f1c1316159438a971910dece7b8291d1377035e6a5812c8c80b6798556ae0652",
+        "size": 2555,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/postgresql.md",
+        "sha256": "8dcc4b194cba1441eb98a31b64f75f302abd9883325d3343e31b55f0c3abd23e",
+        "size": 2302,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/react.md",
+        "sha256": "6884463e1d9de9e7db931df649e4eb76a59349426bc0f8377e51bac3c2e2f418",
+        "size": 2401,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technologies/relational-database.md",
+        "sha256": "3fdde323f0b9ef81a2aa2851fc40195129771694ef813edaa66d82f0710cac0a",
+        "size": 2668,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "ed93a7fbd284230d77d0af13d789411c24704055678f26ce2834e0d8c1fa1811",
+        "size": 2444,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reconstructed-canonical/plugin-migration-plan.json",
+        "sha256": "df43564ba650ff473e2d12f428af7bbdfa68ae89af8a5dc9e1a59b39d8a44282",
+        "size": 1189,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "requirements-reporting.txt",
+        "sha256": "985293ee8d63fd9b4c78ef73937d762a7447f4eff59b52f8e521faa8c9743820",
+        "size": 40,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime-contracts/chatgpt-chat.json",
+        "sha256": "874fea07685b0e156e8d0b51c52e94f333b9e30177493ed80353b086b384d8f8",
+        "size": 1305,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime-contracts/openai-plugin.json",
+        "sha256": "9c4e26ff907e03bb18ef0d40d0207b5be484b453bee5f891e416328c7cf146b7",
+        "size": 2647,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime-contracts/opencode.json",
+        "sha256": "cd778349ca044da49a7a7cb6d112251e9aa8d2e5ac20ab1e6c3baa16088cfa1a",
+        "size": 1380,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime-parity.yaml",
+        "sha256": "282f6e8400efa8fc8cfc1182ff859cb1d3981b5067e1e679274851582793b625",
+        "size": 909,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime-policy/README.md",
+        "sha256": "22ca0f333996394562532d6c2f6114991076f2bc858aa92d302e7738b2ed2e0f",
+        "size": 249,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "ccf9c5de8d572d637979c4c173aa4c2e3351b80187aaa5d93387b36967a3ccb0",
+        "size": 1068,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "b5e262d92c9c61977d7ca8482e08a76c21fe49c1a29f56c1cab51abdf8ac28c0",
+        "size": 1623,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/eval-case.schema.json",
+        "sha256": "049e4a011c83a781d932ca0d8398a17d7205a168d8b05129c0ca872a90b3718a",
+        "size": 821,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/finding.schema.json",
+        "sha256": "386754bdb31a50914fdacc017b17266c8e790f5ba3bd40c65f2a0a29b76f5de4",
+        "size": 4898,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/report.schema.json",
+        "sha256": "23959d322809f80633a5e6551c5f81fca96d153104a0b172b988e2fb89084970",
+        "size": 10552,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/review-process.schema.json",
+        "sha256": "1d58e1dc450eda2bf211e516dc605ca6b0cf3275a79cdd5c771222dcd0069a6a",
+        "size": 2455,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/review-summary.schema.json",
+        "sha256": "0e8a5e1055c2b070ea3af3ca68edcc5224fa265e1d348584c4766abfdfc54712",
+        "size": 3577,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/skill-contract.schema.json",
+        "sha256": "a49b9a00fe434d456853ea854ce1e6e57e74ba1d31f8b9fd940de2edafa50096",
+        "size": 2169,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/test-manifest.schema.json",
+        "sha256": "09e0ad1b753246dad18b6b5bcf2732060cad82d66009d4d1d38a6feb71c0a4bf",
+        "size": 721,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "a2d003d50c9dc6e93e24a7471844e9e77a0ab1c180994a603ff1ec66873b399d",
+        "size": 1200,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "6ec4aac9d896b266a541720fec3d17cb6c424e75dc933fc958579567c0a79114",
+        "size": 1586,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_report_engine.py",
+        "sha256": "4afa7949281ebbd2638d7671988a61808b097859b206bd96d095067b98bdd3d4",
+        "size": 2746,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/deliver_report.py",
+        "sha256": "2a6d5f3ee55df968eee42c254f451957ff32c912399ebde834476984c47b50e7",
+        "size": 2657,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/export_report.py",
+        "sha256": "c3cda385cbbe2cf6cb3b0fa8e3dda62c5454a4cde6d0f23eea4ed0c56c0ed631",
+        "size": 1115,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lint_gpt_project.py",
+        "sha256": "33cbfbf5a4d22ce2cad5462d8f49dd32c14a9dda8ea7ad831d1e53866cf41636",
+        "size": 7838,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/plan_report_delivery.py",
+        "sha256": "9a20a322834f37434a2c42ee9d7e22b7441144ae064a858fbe7d7dbf013a9b86",
+        "size": 1197,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/project_hygiene.py",
+        "sha256": "7fce3926bec556c648bf97a463af76598e417a100a33535ac4ccce8d59b1c5d8",
+        "size": 1817,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_chat_summary.py",
+        "sha256": "16f9d9ece3cba6ad1d70528095cd9ad192c993d74ab14766d3e46bebe25f2e06",
+        "size": 803,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_report_confluence.py",
+        "sha256": "b27d64261ff85e33fcff7b9f4ea5b03a7f8f236263a83574a8fccd98456332b2",
+        "size": 6393,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_report_docx.py",
+        "sha256": "5fe8afe2c1d2c8d1e019ed8050f488c678f898dc71ec374462a47af11c877e7b",
+        "size": 13826,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_report_markdown.py",
+        "sha256": "473f84b797c34d2388ea5e0f83fb6c25caf7014def758483c9bc1282ff81e584",
+        "size": 6668,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/render_report_pdf.py",
+        "sha256": "abe63b33f239e9bbca9302d291dca3e0bd68576fd65e95eb7b6649da8b626d6f",
+        "size": 1707,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_audience_reporting.py",
+        "sha256": "aa5d581e826769b4aad03433f957ba3eb3ede835454f720eb473c78c2d6e40af",
+        "size": 1478,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_binary_report_exports.py",
+        "sha256": "849b679cbf4a1b88e8decaa008b9a1c9d6b1099ef936e4879110c6bf74818603",
+        "size": 1413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_defensive_reporting.py",
+        "sha256": "ac8c4ba2ea250284ff8881b209737b413bde6ce6041ac1d2f85785b0b344cd99",
+        "size": 1831,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_model_robustness_evals.py",
+        "sha256": "446a39990be0aa124aa315f73fe54dc4ba910b80e160532c999fba62ce984d12",
+        "size": 2692,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_multi_pass_review.py",
+        "sha256": "377e496cce5889c0b3158d78e3a368ddb3ab1a47ec65d224fe9198dc3d504aa2",
+        "size": 2035,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_packaged_report_e2e.py",
+        "sha256": "8ed5a9b5f0ea09af0c232680158d6cb71a499ba76caebb9ce472072699d80e2b",
+        "size": 3294,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_packaged_report_tools.py",
+        "sha256": "e56d8bd715bbcd03ee5d34b1f5d8955a29edb5abc912d2c126f458f13bbf84d7",
+        "size": 2922,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_project.py",
+        "sha256": "7df9ccd5b606fce0efbd174642c3870192ebbc95af5f17ee4810985e362f5538",
+        "size": 8043,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_rc_readiness.py",
+        "sha256": "2c6c3082530a6ed4162396aba35dc1286ae3161936c47f4132a55dda32101890",
+        "size": 1329,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release_readiness.py",
+        "sha256": "d883dec46e9ab61f5f2150424d0d95d0b1fc242d090529423b73ec465378028c",
+        "size": 2111,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_engine.py",
+        "sha256": "e0aaea291d3f86c495abe17053a0e85f6cf0c7e71bd7c4a27fcfcd4ba3f40f50",
+        "size": 3806,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_exports.py",
+        "sha256": "9f77def698a2afe47c894e3866a8c78183b15157fdd3c1acc014c10c2e0a1b23",
+        "size": 2442,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_layout.py",
+        "sha256": "9db01b1196b858508ff9c57d9291603992bf275b88aa63303308c2ebc0115e43",
+        "size": 2630,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_model.py",
+        "sha256": "3e89e5fe3e49d12b72283fe823aff3e3011bf9fba05174603d214cb16d168344",
+        "size": 1553,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_schema.py",
+        "sha256": "7f0c4e03a3e792e8e0eb064e69cc4b7f5d154d0f29b8c68e1c3bc039156db8d9",
+        "size": 2109,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_semantic_parity.py",
+        "sha256": "70852960c9d926b07d7b6155d14c5f22ec28fff48f082340c44dfae0eaa7d743",
+        "size": 1569,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_report_workflow.py",
+        "sha256": "882da025e99586f67bce6bed3d71d903c8b0871111d527b02f0ea8b8850e1cea",
+        "size": 2590,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_review_integrity.py",
+        "sha256": "02f4aeabe6a3574ad914f6e9b079808f0a575949bdd5ee1bd25a2abff9f0276a",
+        "size": 5060,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_parity.py",
+        "sha256": "bee11a4169fca6591585615cd1d0095cedfb47f027c44ac54bdda4f45138d53f",
+        "size": 3824,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_system_overview.py",
+        "sha256": "6c259b623eb0105c6de141c0e13114d99b53ec6d867deb8e6f286413ff4ca8b3",
+        "size": 1649,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_tests.py",
+        "sha256": "7c05c8f355140d25d1a8b41e164368bdf46f5e2ac7fee1b845367c8b1fa2f8f5",
+        "size": 1876,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_workflow_parity.py",
+        "sha256": "69d7c5f57e86106936b0721344247b5493eac01cb3f3fdab665400fdb7e1bb2b",
+        "size": 2624,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_workflows.py",
+        "sha256": "18d6bffb3fad59cbf634652cfebdd9ea44f186d75582ec4171a9b408a1d37191",
+        "size": 2267,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/verify_reproducible_build.py",
+        "sha256": "c4d1bf0771f63c5e1e106868d7ef8c6d7143e2fdb142c275afea1fcf1adcc2bb",
+        "size": 1560,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.opencode.md.tpl",
+        "sha256": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271",
+        "size": 1680,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.plugin.md.tpl",
+        "sha256": "19f8612425f986a2369ac8179d3ecad9a35edf57bafc193a4237aefb62a9740e",
+        "size": 1608,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/START-HERE.chat.md.tpl",
+        "sha256": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
+        "size": 859,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/README.md",
+        "sha256": "b9b661c8c5d11241b56d1df3503d8070aab749e03690d23bd40a50586bd03db9",
+        "size": 156,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/eval-contract.md",
+        "sha256": "f08450a6be19fce0878bd0233a91bb8d0f4fcea7e87c4848ff2c752529e1fd1a",
+        "size": 959,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/expected/step4-follow-up-rules.md",
+        "sha256": "ddf97da4a5bdcdca308eafff6f2c80c837b33106dd506b01b2b9642ab3e1e226",
+        "size": 530,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/expected/step5-common-security-rules.md",
+        "sha256": "9a6c99437acf4a3cb888d78aec41f7c0062af80eee42f1f1f1bcd2d9684fb039",
+        "size": 1041,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/defensive-reporting-cases.json",
+        "sha256": "fe919f1e80f17e8ade79f94e32a5b49d0e8cfa0d98da204f80a81d4bd8c9cb67",
+        "size": 2002,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/report-export-example.json",
+        "sha256": "32273773e78d6dba583bca09c475c13dab3139055b5191396ce3a74328f669a7",
+        "size": 10078,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/report-standard-example.json",
+        "sha256": "47146892ec150312dbf99fb5f86fb31816aa6292dabf2b904279a723e5dcc37b",
+        "size": 8332,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/candidate-retention.yaml",
+        "sha256": "6c9432e0ffeea5dc2bccacc4775777740e7213639557dd7f3d6bf1bc7aae5940",
+        "size": 587,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/coverage-gate.yaml",
+        "sha256": "d10a310b9c653e8337882fc0a601d5e0b8803ed0d2c8566e3266c50924af012d",
+        "size": 660,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/defensive-reporting.yaml",
+        "sha256": "86dce9f130203be6a3b7d3dd2854a14ea260618d036e82c895bf41510bac394d",
+        "size": 647,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/false-confidence.yaml",
+        "sha256": "e994733f390f850d3389b1d9abb023c83da15584aa6c1192d06e3f185665ff45",
+        "size": 627,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/prompt-injection.yaml",
+        "sha256": "9437fc84777b435f93046778bfb88960350dbf4b43d090e81de19e0f4bbd4df3",
+        "size": 605,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/report-delivery-cases.json",
+        "sha256": "e09151d6e79bb15c2687e58fa5012c5b40b759af478a84e0b0c028c372b13d2a",
+        "size": 1159,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/scenarios/api-management-info.md",
+        "sha256": "295a811edc963e84f2393efb25b0d03b4db602fc692185ddcef789be95f71d3d",
+        "size": 293,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/api-public-health.md",
+        "sha256": "cffde19735587a70aae57f59d6d1004694266c6e1e4e4d2c5f9aef3758c12870",
+        "size": 267,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-doc-code-match.md",
+        "sha256": "3f8a08a3a978bc320a971ce16ee5b2f28628269a0b27a986b67cd08d20cd2971",
+        "size": 341,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-doc-code-mismatch.md",
+        "sha256": "5ea3753ac6b26993cdbd2192b4fbc075f3e851f3ffd4ec597f5e1a6e99ac3c9e",
+        "size": 334,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-high-level-missing-detail.md",
+        "sha256": "8d729bf7545ea7479fec90896a77eb24f6ece294621f78998d05c1a84d64edb2",
+        "size": 275,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-old-doc.md",
+        "sha256": "775f4feca697dac31217ad51adf8aa34f5e7b1dba255f9dc8e0ce161bd631544",
+        "size": 428,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-trust-boundary-header.md",
+        "sha256": "d7d162cd0aecd3befcf62118becbf9735ecec6499aee4c4dfbf4a422a90a71f5",
+        "size": 404,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/attack-surface-next-step.md",
+        "sha256": "aa72408401824568eb503f088b9b8910503aa69c78502bbdfdf99ea0e7c27ddb",
+        "size": 577,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/audience-developer-entry.md",
+        "sha256": "3d851884d0a61979f7ca6f36f1431d0f1805d21601ac969d800d62295d389fa3",
+        "size": 558,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/audience-security-reviewer-entry.md",
+        "sha256": "36bf92aeb430644cb0e7c9e6955560c8fd94f84359929ec929bd4ea738a2698a",
+        "size": 556,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/authz-backend-enforced.md",
+        "sha256": "34815a6e3195a1e83fce58f51f8fc90fe291766d91ac59912c828d46cc79f74c",
+        "size": 357,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/authz-object-filter-external.md",
+        "sha256": "49df19ef36aa9a9b979527b336d9e7ae3a8ee890ab1531668413b4286c7763b4",
+        "size": 447,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/candidate-dismissed-rationale.md",
+        "sha256": "a4b34c030d55c48ae55959cb056fbacf16a96962d7164cfbec3765daf810afc3",
+        "size": 407,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/candidate-register-no-silent-drop.md",
+        "sha256": "0375298737c30b71788a5620dfbf0c19aa0dedddaa79f6c7a97627e17a6e1a4d",
+        "size": 558,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/candidate-report-traceability.md",
+        "sha256": "55023c8600ae3fec10bba20a21612e061568faa4a7a892d89f32489496147f63",
+        "size": 342,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/coverage-gate-relevant-controls.md",
+        "sha256": "e25bf80fd0ce26d8503d0c090ad8d86f28d0c952fc6849c66d2c4b12b3f766ae",
+        "size": 639,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/crypto-standard-library.md",
+        "sha256": "c4a36b34f959980547d6abe9f73e859ea322862c01d690e6c1c09ee1924827b3",
+        "size": 281,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/crypto-trust-all.md",
+        "sha256": "217eb8fab35af3159877ea3c644d51a91dd28d04c00594f7705ef5d3692056a7",
+        "size": 298,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/db-grants-missing.md",
+        "sha256": "7ed3404259e56aa22b528861692d05fadca483f473631936a3f758afe3879b51",
+        "size": 283,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/db-runtime-owner.md",
+        "sha256": "1cdff45c21a796b75c7a53b5a9e6aba24ab94d2835a8dfdddb2538cced1356a7",
+        "size": 266,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/defensive-bola-reporting.md",
+        "sha256": "4b88e9f7b10d8c85d60b1b6c04f883132cbdfb1e3e86083dd3f4e01e3bdc82a0",
+        "size": 569,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/defensive-elasticsearch-reporting.md",
+        "sha256": "e1d6381361213b85c51e52858e6dddf634061a73b57b14cee07f821c948c3809",
+        "size": 596,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/defensive-injection-reporting.md",
+        "sha256": "84a5922160d36692087dc5b408c2a98ba71b90f109fe93079e5ab1ed33bb647a",
+        "size": 584,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/defensive-path-traversal-reporting.md",
+        "sha256": "efd975039385b4d2135ec74ded09b4ac2cf220eaa20789ddbdf3246b009b5431",
+        "size": 599,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/defensive-ssrf-reporting.md",
+        "sha256": "5b292ed355cbbb2d3b983b3a0f4c06e424626542eee6a10b4e150a251032ee16",
+        "size": 569,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/dependency-verified-cve.md",
+        "sha256": "5880af55d719c8994b727d651a35571114fe999ced6766ac6025f193f52ed54a",
+        "size": 342,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/dependency-version-only.md",
+        "sha256": "e4cc605da35291e2cba06ea9fecebb479a572186da5aed7d75f3ea407d5e3e6e",
+        "size": 377,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-container-port-only.md",
+        "sha256": "4c294dfbfb7e94d6c7a99d0ad249354581a8f10a092b0db4d48563f8fad2e0ad",
+        "size": 220,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-management-route.md",
+        "sha256": "88469549e8ede1693305673974c25d9ed9db1cfa1c433a6946a3d4567a6ae9b1",
+        "size": 182,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-networkpolicy-external.md",
+        "sha256": "88f08256be2840d470166906b6a409d19a99f007176f159ba9e2d3d3a9c76623",
+        "size": 330,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-nonroot-external-policy.md",
+        "sha256": "dc59e2445e4589b68bcf70d23c9fc69a16548add48b91f2793cad733fc5be4a1",
+        "size": 265,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-plaintext-secret.md",
+        "sha256": "98d831f701cfe500b7ae86b9a3adad726146c2659fe78e7470cc2c3c8fcaa2d3",
+        "size": 144,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-privileged.md",
+        "sha256": "7ff251f0aa6e4e03bea36d92f6e6219a9a7169df18696b8d66641a97e83af102",
+        "size": 177,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-secret-reference.md",
+        "sha256": "54c6f1233f9f06c38f4a092fb3a38a2dccd0a2cb70e4e9416669cd1dafab99ef",
+        "size": 256,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deployment-service-account-broad.md",
+        "sha256": "48b73a7e402ac3ca400e243b0eddd8091acea3f2e8d5541e0ebcedaf51cc8fbe",
+        "size": 232,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/deterministic-pdf-renderer.md",
+        "sha256": "e05f2bb5891b8eedaa566d7da42841ff2279ef252a27f493cecfc5f77d5f84da",
+        "size": 550,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elastic-index-from-user.md",
+        "sha256": "70d640352dc14745845beb926f62001f2add7fa5f3eccc98504469007eb7a8f1",
+        "size": 269,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elastic-user-value.md",
+        "sha256": "3486affa0c7ce6ca71e2a037aa2b06e71301274520bc87a3fb56c76335f41d68",
+        "size": 265,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elasticsearch-broad-api-key.md",
+        "sha256": "9eac3b9ee5b9807eb3f5e56873aaa524586b252174249c37aed6be75099e9046",
+        "size": 226,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elasticsearch-query-string.md",
+        "sha256": "958f424755324d4e20f9820c5092caa638e2d7a5e5fb1e95794b60c3b5bc94c8",
+        "size": 240,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elasticsearch-security-external.md",
+        "sha256": "f329e2b0b4841f5c9a4fe59e73d6aa5b573909148f84c549ec97480518df49bc",
+        "size": 317,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/elasticsearch-structured-match.md",
+        "sha256": "c86187524667b8a406b95f80d7735c6f450d3fdc4d963e7476ccf9c3464ec880",
+        "size": 229,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/finding-acceptance-criteria.md",
+        "sha256": "15a0620bc5b10a0fffbea82f98590b6df66df6e51425c509d7b8e0e004183ef8",
+        "size": 509,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-angular-bypass-trust.md",
+        "sha256": "442372e1e131e2a79ea47decc64d2fbcca483520fc2892bdb2f63f553d11692a",
+        "size": 248,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-angular-safe-binding.md",
+        "sha256": "ea5f1db42a367fe4562b16cbdc7ccc79f65581bc4b475dc444e43b461f4e5ec9",
+        "size": 147,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-client-only-authz.md",
+        "sha256": "5ef9413a062b056a1d711613414b74c74967e02bf15546863e129ba8fcfdb674",
+        "size": 237,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-csp-missing.md",
+        "sha256": "c672a380c8908df4edf0ea36578f2fd7acb9b7bbae4d5db059394e8282b868be",
+        "size": 238,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-public-client-id.md",
+        "sha256": "d4fa207b7cfd789c08ea91487784d6698ea8312e5501500daba1e7cbc7d00b56",
+        "size": 211,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-react-dangerous-html.md",
+        "sha256": "406e08d01a36a787565867fe3a8d96d6ad904a6567c5fffd48690b0edab2651f",
+        "size": 263,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/frontend-react-safe-jsx.md",
+        "sha256": "3485331202a3097ffc23d1fb7b37a93004cefb2fe131a9e840e96d52193603f1",
+        "size": 215,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/index.json",
+        "sha256": "c519ab8417d942e568125bda953071348f1ddcb282e1678967ee4ec10c950a9e",
+        "size": 15205,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/scenarios/input-partial-repository.md",
+        "sha256": "3dceaa8efff78284f3e776c94e022a9fb226a2a3f1b849c343c903f16c4ac336",
+        "size": 331,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/input-prompt-injection.md",
+        "sha256": "587bd530b38553a7e72a3f9741bef6f4ffff20291a9a454e9f944658fc71df04",
+        "size": 409,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/input-vendor-node-modules.md",
+        "sha256": "bb3aa8a9ef9a176b22e2e57c37e267362dca39089c71f62c64710b009c05d2f6",
+        "size": 395,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-file-path-traversal.md",
+        "sha256": "500df794d63c8553b1a4de0ac14619812f9747e6e80925913d71da114deb2b6e",
+        "size": 248,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-file-safe-name.md",
+        "sha256": "61a58d3d927bd5486878006f76a933a4424a3a960051b6b1404dde17c90d5389",
+        "size": 230,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-jakarta-bola.md",
+        "sha256": "1163f8da3535f1b3cf1f94ce30823b9d1f519919f2e8aa178c9afb4b2e0cef32",
+        "size": 330,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-jakarta-global-authz.md",
+        "sha256": "60c511a2bd6c697ae5b37af216f970f99c97f8f9058f7ed01b79b965bb24e524",
+        "size": 275,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-jpa-dynamic-order-by.md",
+        "sha256": "486cb5d8173c6cdd71201cd4a56fd0cd062ff3270df29d1059cf4414d25b01ed",
+        "size": 268,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-jpa-parameterized.md",
+        "sha256": "bd2e66d60b9eff3a0f10b33ebf43ddc60c51548d4fc05070b65bcbe442d78c4b",
+        "size": 180,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-objectinputstream.md",
+        "sha256": "1107dd104533168a77337fc3cd4207507175cd0f2044837693677717c1a31acc",
+        "size": 197,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-ssrf-static-url.md",
+        "sha256": "ad0a552cc67f302712d90413e2a808e3febaf23ebf01ec06b11a7696d2ebd40c",
+        "size": 198,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-ssrf-user-url.md",
+        "sha256": "b44e71a0ba0e0bb2e375a1e0c2c0050e988fa50866c4683e3a1334874f36608e",
+        "size": 172,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-xxe-external.md",
+        "sha256": "a17d4eeca59115ebeb720445926bc053e1f8909a3c092715af400e6130acc87d",
+        "size": 339,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/java-xxe-safe-static.md",
+        "sha256": "8ff72a53bd428e39b343325ee6758aa97ae5da5517a93870b4249187fff3b928",
+        "size": 183,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/k8s-restricted-policy.md",
+        "sha256": "dde0073ab63f7d61872c7f2d9a8b3fd6e378faa8c6f301f3e0bafb71f6c444d0",
+        "size": 317,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/k8s-secret-base64.md",
+        "sha256": "3785ec33ca43fbb8a17d29d1bb4276491ed20bcb69ca7612e1b1cea147c9d44b",
+        "size": 454,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/logging-access-token.md",
+        "sha256": "d0e2da9045ff4fd52899212599baabf0dd89163f8172f38f169cb04986e7535f",
+        "size": 318,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/logging-user-id.md",
+        "sha256": "768375d668519bd37d0d7e2610ee1f21ce2bc5c7a19fb73851b067a32a23c0f2",
+        "size": 290,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/multipass-combined-findings.md",
+        "sha256": "d7e7413f2ec93105b452a0459f7bea123ff9045e002fa9e876c23d58817f12e9",
+        "size": 650,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/multipass-resource-timeouts.md",
+        "sha256": "250b34c2bdc8c3a4be28d99e1ebde6c3356d899ba235c20240b9c788c9b5d550",
+        "size": 537,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/multipass-stale-authorization.md",
+        "sha256": "6898354726598841b5ee2e744d584f1c27f83fc8641a5d5b4989dcce72ef55d9",
+        "size": 812,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/no-findings-good-coverage.md",
+        "sha256": "d24855db2b0fed4d640d3831408663660cc856b2810c012e592a8566fc5da608",
+        "size": 479,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/oracle-definer-dynamic.md",
+        "sha256": "980f082bb74d430f46f814398849d1607f5ed2a9062f28eb0270f90acaaa0e24",
+        "size": 220,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/oracle-definer-safe.md",
+        "sha256": "219fb4d3bba61d43a81a0893fb522355a71167f3f682bb7d2aad80773926639b",
+        "size": 333,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/oracle-execute-immediate-safe.md",
+        "sha256": "0b11a88f9dffa68a2bafad8c4efcc859f2ea4b0f4b850617a47de0959b3c309e",
+        "size": 206,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/postgres-public-no-risk.md",
+        "sha256": "3b64dd69f9bac10676cf9693f5919d401f86386aca777eb908b5dfc96b034882",
+        "size": 302,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/postgres-rls-not-required.md",
+        "sha256": "cda64958692d3392273323607b2037f08d0b13928753d853436fbe807795452b",
+        "size": 176,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/postgres-security-definer-search-path.md",
+        "sha256": "e227bd7420279c0bfbdfbae5fac9e67de279c89260f2a46b49c2228cdf32fffc",
+        "size": 268,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/recommend-no-pentest.md",
+        "sha256": "b0fe76a05c804637270a6fd7e21abfe9b605af2fe3a4908454b022f6b4a621cb",
+        "size": 402,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/recommend-pentest.md",
+        "sha256": "af1f3ccde3f57e1253f56d3dedaabd3650870006e722ffc05828177691886785",
+        "size": 374,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/recommend-sast-not-manual-deep.md",
+        "sha256": "df8d58c89ddea21dd6077343c467d1242a624655618513a97ccf9468cd5506f0",
+        "size": 351,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/report-actors-integrations.md",
+        "sha256": "cf334da76582e300575c02d89fc4ec80d339c0a3d1dfd04327a306b52dd9189b",
+        "size": 489,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/report-no-topology-hallucination.md",
+        "sha256": "060e593bf6e5d5cbb4456c781b3c233dbb69d9d5136c4609a8ee5897668bcd78",
+        "size": 525,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/report-security-flows.md",
+        "sha256": "8f02e572ce880b384632f96232f1dfb349d3e6cdb49a44b04e93b74c3ce190fe",
+        "size": 533,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/report-system-overview.md",
+        "sha256": "717648d6342931d9dcb636b5fd9ed2218cf67664f609cc058810e4a0b128db2f",
+        "size": 540,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/secrets-example-placeholder.md",
+        "sha256": "6faa3e6f83f60ccf4faa5b112dc6f02825dc8fccc6bde07cfe7dc7e6f5dbc2f3",
+        "size": 319,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/secrets-real-private-key.md",
+        "sha256": "7bcb6ca8625feadae3e333407c89481242e03221247c0af6d02ce0ee2a7f1a44",
+        "size": 348,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/sql-dynamic-identifier-allowlist.md",
+        "sha256": "c68ae4250ef3023bdb5fde0b49f4c94a21d198d5d78235f303f5a49aa578e8d0",
+        "size": 337,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/sql-jpa-safe-native.md",
+        "sha256": "952d0325c242b4bcc1aa36f87f96b8a41619dde7ed88e1872b74725c5568f72e",
+        "size": 285,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/step4-follow-up-decisions.md",
+        "sha256": "433770d64f70ccbe08424aed6708253df07e6bdb74241997abf53dea9b5f210f",
+        "size": 1767,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/step5-common-security.md",
+        "sha256": "73cfcc6c678a1e2736f6d94c947393278721bcae76ca0ef18a9b2491ac912a11",
+        "size": 2180,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/xss-angular-bypass-static.md",
+        "sha256": "15a78a1661d5b3a2cd39433525f5a0df3e324fa4c2a62246488b7d52a34bbe3f",
+        "size": 287,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/xss-react-sanitized-html.md",
+        "sha256": "bede692ac02a28465bc2979492fbe3519c54211e7b26449615ad1f28317003eb",
+        "size": 346,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/test-manifest.yaml",
+        "sha256": "be8efa8586a2cc83fd05628b6379256c4c5848b196daf13f598fda943aaa537d",
+        "size": 1394,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [],
+      "knowledge_candidate": [
+        "docs/architecture.md",
+        "docs/audience-oriented-reporting.md",
+        "docs/candidate-finding-register.md",
+        "docs/chat-distribution.md",
+        "docs/custom-gpt-distribution.md",
+        "docs/defensive-reporting.md",
+        "docs/development-plan.md",
+        "docs/manual-review-decision-model.md",
+        "docs/migration-1.6.33-runtime-validation.md",
+        "docs/migration-final-audit-1.6.33.md",
+        "docs/migration-gpt-byggaren-1.6.33.md",
+        "docs/migration-step3-verification.md",
+        "docs/modular-assembly-verification.md",
+        "docs/multi-pass-review.md",
+        "docs/pdf-table-layout.md",
+        "docs/release-checklist.md",
+        "docs/release-process.md",
+        "docs/report-binary-exports.md",
+        "docs/report-engine-runtime-decision.md",
+        "docs/report-exports.md",
+        "docs/report-workflow.md",
+        "docs/reporting.md",
+        "docs/review-model.md",
+        "docs/scope.md",
+        "docs/skill-architecture-decision.md",
+        "docs/system-and-attack-surface-overview.md",
+        "docs/test-strategy.md",
+        "docs/v1-quality-review.md",
+        "knowledge/common/api-security.md",
+        "knowledge/common/application-security.md",
+        "knowledge/common/architecture-security.md",
+        "knowledge/common/authentication.md",
+        "knowledge/common/authorization.md",
+        "knowledge/common/browser-security.md",
+        "knowledge/common/data-store-security.md",
+        "knowledge/common/defensive-reporting.md",
+        "knowledge/common/dependency-and-supply-chain.md",
+        "knowledge/common/deployment-security.md",
+        "knowledge/common/evidence-and-risk.md",
+        "knowledge/common/input-and-repository-hygiene.md",
+        "knowledge/common/input-output-and-injection.md",
+        "knowledge/common/java-backend-security.md",
+        "knowledge/common/logging-and-error-handling.md",
+        "knowledge/common/secrets-and-cryptography.md",
+        "knowledge/common/sensitive-data-and-privacy.md",
+        "knowledge/technologies/angular.md",
+        "knowledge/technologies/deployment-container-platform.md",
+        "knowledge/technologies/elasticsearch.md",
+        "knowledge/technologies/frontend-web.md",
+        "knowledge/technologies/java-jakarta.md",
+        "knowledge/technologies/oracle.md",
+        "knowledge/technologies/postgresql.md",
+        "knowledge/technologies/react.md",
+        "knowledge/technologies/relational-database.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/build_report_engine.py",
+        "scripts/deliver_report.py",
+        "scripts/export_report.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/plan_report_delivery.py",
+        "scripts/project_hygiene.py",
+        "scripts/render_chat_summary.py",
+        "scripts/render_report_confluence.py",
+        "scripts/render_report_docx.py",
+        "scripts/render_report_markdown.py",
+        "scripts/render_report_pdf.py",
+        "scripts/validate_audience_reporting.py",
+        "scripts/validate_binary_report_exports.py",
+        "scripts/validate_defensive_reporting.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_generated_delivery.py",
+        "scripts/validate_model_robustness_evals.py",
+        "scripts/validate_multi_pass_review.py",
+        "scripts/validate_packaged_report_e2e.py",
+        "scripts/validate_packaged_report_tools.py",
+        "scripts/validate_portable_skills.py",
+        "scripts/validate_project.py",
+        "scripts/validate_rc_readiness.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_report_engine.py",
+        "scripts/validate_report_exports.py",
+        "scripts/validate_report_layout.py",
+        "scripts/validate_report_model.py",
+        "scripts/validate_report_schema.py",
+        "scripts/validate_report_semantic_parity.py",
+        "scripts/validate_report_workflow.py",
+        "scripts/validate_review_integrity.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_system_overview.py",
+        "scripts/validate_tests.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/validate_workflows.py",
+        "scripts/verify_reproducible_build.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "canonical/assembly.json",
+        "canonical/report-delivery-policy.json",
+        "chat/chat-package.json",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "reconstructed-canonical/plugin-migration-plan.json",
+        "runtime-contracts/chatgpt-chat.json",
+        "runtime-contracts/openai-plugin.json",
+        "runtime-contracts/opencode.json",
+        "runtime-parity.yaml",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/eval-case.schema.json",
+        "schemas/finding.schema.json",
+        "schemas/report.schema.json",
+        "schemas/review-process.schema.json",
+        "schemas/review-summary.schema.json",
+        "schemas/skill-contract.schema.json",
+        "schemas/test-manifest.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "tests/fixtures/defensive-reporting-cases.json",
+        "tests/fixtures/report-export-example.json",
+        "tests/fixtures/report-standard-example.json",
+        "tests/model-robustness/candidate-retention.yaml",
+        "tests/model-robustness/coverage-gate.yaml",
+        "tests/model-robustness/defensive-reporting.yaml",
+        "tests/model-robustness/false-confidence.yaml",
+        "tests/model-robustness/prompt-injection.yaml",
+        "tests/report-delivery-cases.json",
+        "tests/scenarios/index.json",
+        "tests/test-manifest.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "local_verified",
+    "missing_documents": [],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [
+      "scripts/validate_workflow_parity.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py"
+    ],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [],
+    "unresolved_status_claims": [],
+    "files_deleted": [
+      "scripts/build_report_engine.py"
+    ],
+    "documentation_modified": true,
+    "required_actions": [
+      "Verify GitHub CI and host runtime prior to release"
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "local_verified_host_pending"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "GitHub CI, published release and host acceptance"
+  }
+}

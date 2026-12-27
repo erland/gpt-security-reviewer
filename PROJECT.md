@@ -6,7 +6,7 @@ Projektet ger evidensbaserad, defensiv och spårbar säkerhetsgranskning av käl
 
 ## Canonical beteende
 
-Befintligt canonical-lager är fortsatt auktoritativt. Migreringen till GPT Byggaren 1.5.0 ändrar inte granskningslogik, rapporteringsregler eller säkerhetsklassificering.
+Befintligt canonical-lager är fortsatt auktoritativt. Migreringen till GPT Byggaren 1.7.1 ändrar inte granskningslogik, rapporteringsregler eller säkerhetsklassificering.
 
 Viktiga styrande filer:
 
@@ -27,12 +27,14 @@ Standard/Deep använder redan strukturerat state genom kontrollmatris, kandidatr
 ## Runtime-strategi
 
 - ChatGPT Chat – ready / active
-- ChatGPT Custom – ready / active
+- ChatGPT Custom – historisk, ej aktiv
 - OpenCode – ready / active
-- Claude Projects – reduced / inactive
+- Claude Projects – reduced / active
+- Claude Skills – reduced / active
+- Claude Plugin – reduced / active
 - OpenAI Plugin – equivalent_runtime_dependent / active
 
-OpenCode är referensruntime för lokal full parity. OpenAI Plugin använder samma canonical state/tool-modell som skills-first peer runtime; full Standard/Deep-parity är beroende av hostens repository-workspace, persistent filesystem och code execution.
+Alla sex aktiva mål genereras från samma canonical kontrakt. OpenAI Plugin använder samma canonical state/tool-modell som skills-first peer runtime; full Standard/Deep-parity är beroende av hostens repository-workspace, persistent filesystem och code execution.
 
 ## Projektkällor
 

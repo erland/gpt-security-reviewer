@@ -1,3 +1,9 @@
+# Aktuellt beslut för 1.8.0
+
+Kanonisk Engine ZIP ersätter den projektspecifika paketeraren, med oförändrade runtime-skript, policy och scheman. Den används som fallback när direkt Skill-exekvering inte räcker. Engine innehåller ett riktigt självtest; CI kräver även PDF. En ZIP ger inte i sig kodexekvering.
+
+## Historiskt beslut
+
 # Rapportmotorns körmodell och behov av separat engine-modul
 
 ## Beslut för 1.7.2

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import sys
+import sys,re
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
-if (ROOT/'VERSION').read_text(encoding='utf-8').strip()!='0.1.0-rc.1': errors.append('VERSION must be 0.1.0-rc.1')
+version=(ROOT/'VERSION').read_text(encoding='utf-8').strip()
+if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[\w.]+)?',version): errors.append('Invalid VERSION')
 for rel in ['README.md','START-HERE.md','CHANGELOG.md','RELEASE-NOTES.md','docs/release-checklist.md','docs/release-process.md','docs/v1-quality-review.md','.github/workflows/ci.yml','.github/workflows/release.yml']:
  if not (ROOT/rel).exists(): errors.append(f'Missing: {rel}')
 release=(ROOT/'.github/workflows/release.yml').read_text(encoding='utf-8')
@@ -16,4 +17,4 @@ for p in (ROOT/'scripts').glob('*.py'):
  if first!='#!/usr/bin/env python3': errors.append(f'Missing Python shebang: {p.name}')
 if errors:
  print('RC READINESS FAILED'); [print('-',e) for e in errors]; sys.exit(1)
-print('RC READINESS OK'); print('version=0.1.0-rc.1'); print('tag=v0.1.0-rc.1')
+print('RC READINESS OK'); print('version='+version); print('tag=v'+version)
