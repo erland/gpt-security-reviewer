@@ -1,3 +1,9 @@
+# Release notes – v1.8.0
+
+Migrering till GPT Byggaren 1.7.1. Claude Plugin tillkommer, separat kanonisk rapport-Engine ersätter specialpaketeringen. Befintliga granskningsregler, review state och rapportpipeline bevaras. Lokala tester är inte live-värdacceptans.
+
+## Historiska release notes
+
 # Release notes – v0.1.0-rc.1
 
 Första releasekandidaten för V1 av Säkerhetsgranskaren för IT-stöd.

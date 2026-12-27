@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Acceptance-test the actual extracted Plugin ZIP, including rejected review state."""
 from pathlib import Path
+import argparse
 import copy
 import json
 import os
@@ -11,7 +12,10 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 version=(os.environ.get("RELEASE_VERSION") or (ROOT/"VERSION").read_text().strip()).lstrip("v")
-package=ROOT/"dist"/f"security-reviewer-plugin-{version}.zip"
+parser=argparse.ArgumentParser()
+parser.add_argument("--target", choices=("plugin","claude-plugin"), default="plugin")
+args=parser.parse_args()
+package=ROOT/"dist"/f"security-reviewer-{args.target}-{version}.zip"
 fixture=json.loads((ROOT/"tests/fixtures/report-standard-example.json").read_text(encoding="utf-8"))
 if not package.is_file():
     raise SystemExit(f"Missing packaged Plugin: {package}")

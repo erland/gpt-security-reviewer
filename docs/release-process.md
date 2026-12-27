@@ -1,10 +1,5 @@
 # Releaseprocess
 
-GitHub Release-taggen är canonical versionskälla för releaseartefakter. `VERSION` används för lokala utvecklingsbyggen.
-
-En publicerad release bygger och laddar upp:
-- Chat ZIP
-- Custom GPT ZIP
-- SHA-256-checksummor
-
-CI kör dessutom ett release-liknande smoke-test med `v0.0.0-ci` för att fånga fel före publicering.
+GitHub Release-taggen styr releaseversionen; VERSION används lokalt.
+CI och release installerar versionslåst GPT Byggaren 1.7.1. Publicera projekt-ZIP, Chat, OpenAI Plugin, Claude Project, Claude Skills, Claude Plugin, OpenCode, Engine ZIP samt SHA256SUMS.txt och DELIVERY-MANIFEST.json.
+Release byggs efter release.published och samtliga gates före uppladdning. CI testar v0.0.0-ci.

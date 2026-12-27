@@ -21,7 +21,7 @@ jobs:
       - name: Install report dependencies
         run: |
           pip install -r requirements-reporting.txt
-          pip install pyyaml
+          pip install pyyaml jsonschema
 
       - name: Install LibreOffice for PDF tests
         run: |
@@ -30,23 +30,24 @@ jobs:
 
       - name: Install pinned canonical engine for workflow validation
         run: |
-          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.6.33.zip \
-            https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip
-          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.6.33.zip /tmp/gpt-byggaren-engine
-          python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root .
+          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.7.1.zip \
+            https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip
+          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.7.1.zip /tmp/gpt-byggaren-engine
+          python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root . --require-current-targets
 
       - name: Build canonical test distribution for end-to-end report validation
         run: python3 scripts/build_distributions.py --project-root . --version 0.0.0-ci
 
       - name: Build and test standalone report engine (full Markdown Word PDF)
         run: |
-          python3 scripts/build_report_engine.py --version 0.0.0-ci
           python3 scripts/validate_report_engine.py --version 0.0.0-ci
 
       - name: Run packaged report end-to-end acceptance test
         env:
           RELEASE_VERSION: v0.0.0-ci
-        run: python3 scripts/validate_packaged_report_e2e.py
+        run: |
+          python3 scripts/validate_packaged_report_e2e.py
+          python3 scripts/validate_packaged_report_e2e.py --target claude-plugin
 
       - name: Validate GPT Builder project model
         run: python3 scripts/lint_gpt_project.py
@@ -99,13 +100,6 @@ jobs:
       - name: Validate defensive reporting
         run: python3 scripts/validate_defensive_reporting.py
 
-      - name: Install pinned canonical engine for workflow validation
-        run: |
-          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.6.33.zip \
-            https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip
-          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.6.33.zip /tmp/gpt-byggaren-engine
-          python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root .
-
       - name: Validate project hygiene
         run: python3 scripts/project_hygiene.py
 
@@ -130,22 +124,19 @@ jobs:
 
       - name: Install canonical engine for release smoke
         run: |
-          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.6.33.zip \
-            https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip
-          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.6.33.zip /tmp/gpt-byggaren-engine
-          python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root .
+          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.7.1.zip \
+            https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip
+          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.7.1.zip /tmp/gpt-byggaren-engine
+          python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root . --require-current-targets
 
       - name: Validate runtime parity
         run: python3 scripts/validate_runtime_parity.py
 
-      - name: Build canonical six-archive delivery
+      - name: Build canonical eight-archive delivery
         run: python3 scripts/build_distributions.py --project-root . --version 0.0.0-ci
 
       - name: Validate canonical distributions
         run: python3 scripts/validate_distributions.py --project-root .
-
-      - name: Build standalone report engine
-        run: python3 scripts/build_report_engine.py --version "${RELEASE_VERSION:-v0.0.0-ci}"
 
       - name: Verify standalone report engine
         run: python3 scripts/validate_report_engine.py --version "${RELEASE_VERSION:-v0.0.0-ci}" --structure-only
@@ -154,7 +145,7 @@ jobs:
         run: python3 scripts/validate_packaged_report_tools.py
 
       - name: Validate canonical delivery
-        run: python3 /tmp/gpt-byggaren-engine/scripts/validate_generated_delivery.py --project-root .
+        run: python3 /tmp/gpt-byggaren-engine/scripts/validate_generated_delivery.py --project-root . --require-current-targets
 
       - name: Validate canonical release readiness
         run: python3 scripts/validate_release_readiness.py
@@ -162,21 +153,14 @@ jobs:
       - name: Verify canonical reproducible release
         run: python3 scripts/verify_reproducible_build.py
 
-      - name: Simulate final release engine regeneration
-        run: |
-          test ! -e "dist/security-reviewer-engine-${RELEASE_VERSION#v}.zip" || rm "dist/security-reviewer-engine-${RELEASE_VERSION#v}.zip"
-          python3 scripts/build_report_engine.py --version "${RELEASE_VERSION#v}"
-          python3 scripts/validate_report_engine.py --version "${RELEASE_VERSION#v}" --structure-only
-          test -s "dist/security-reviewer-engine-${RELEASE_VERSION#v}.zip"
-
       - name: Validate project hygiene
         run: python3 scripts/project_hygiene.py
 
       - name: Validate workflow parity
         run: python3 scripts/validate_workflow_parity.py
 
-  canonical-1633:
-    name: GPT Byggaren 1.6.33 migration gate
+  canonical-171:
+    name: GPT Byggaren 1.7.1 migration gate
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -189,18 +173,18 @@ jobs:
         run: python3 -m pip install pyyaml jsonschema
       - name: Download pinned canonical engine
         run: |
-          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.6.33.zip \
-            https://github.com/erland/gpt-byggaren/releases/download/v1.6.33/gpt-byggaren-engine-1.6.33.zip
-          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.6.33.zip /tmp/gpt-byggaren-engine
+          curl --fail --location --retry 3 --output /tmp/gpt-byggaren-engine-1.7.1.zip \
+            https://github.com/erland/gpt-byggaren/releases/download/v1.7.1/gpt-byggaren-engine-1.7.1.zip
+          python3 -m zipfile -e /tmp/gpt-byggaren-engine-1.7.1.zip /tmp/gpt-byggaren-engine
       - name: Self-test canonical engine
         run: python3 /tmp/gpt-byggaren-engine/scripts/selftest_distribution_engine.py --source /tmp/gpt-byggaren-engine
       - name: Install canonical engine into project
-        run: python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root .
+        run: python3 /tmp/gpt-byggaren-engine/scripts/install_distribution_engine.py --source /tmp/gpt-byggaren-engine --project-root . --require-current-targets
       - name: Canonical model lint
         run: python3 /tmp/gpt-byggaren-engine/scripts/lint_gpt_project.py --project-root .
-      - name: Build canonical six-archive delivery
+      - name: Build canonical eight-archive delivery
         run: python3 scripts/build_distributions.py --project-root . --version 0.0.0-ci
       - name: Validate canonical distributions
         run: python3 scripts/validate_distributions.py --project-root .
       - name: Validate generated project delivery
-        run: python3 /tmp/gpt-byggaren-engine/scripts/validate_generated_delivery.py --project-root .
+        run: python3 /tmp/gpt-byggaren-engine/scripts/validate_generated_delivery.py --project-root . --require-current-targets

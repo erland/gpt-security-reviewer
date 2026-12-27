@@ -25,7 +25,7 @@ REQUIRED = {
 }
 ERRORS = []
 
-for target in ("chat", "plugin", "claude-skills", "opencode"):
+for target in ("chat", "plugin", "claude-skills", "claude-plugin", "opencode"):
     package = ROOT / "dist" / f"security-reviewer-{target}-{VERSION}.zip"
     if not package.is_file():
         ERRORS.append(f"{target}: missing archive {package.name}")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the six canonical 1.6.33 release archives and their checksums."""
+"""Check the eight canonical 1.7.1 release archives and their checksums."""
 from pathlib import Path
 import hashlib
 import json
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 version = (os.environ.get("RELEASE_VERSION") or (ROOT / "VERSION").read_text(encoding="utf-8").strip()).lstrip("v")
 names = [f"security-reviewer-{target}-{version}.zip" for target in
-         ("project", "chat", "plugin", "claude-project", "claude-skills", "opencode")]
+         ("project", "chat", "plugin", "claude-project", "claude-skills", "claude-plugin", "opencode", "engine")]
 errors = []
 if subprocess.run([sys.executable, str(ROOT / "scripts/validate_runtime_parity.py")], cwd=ROOT).returncode:
     errors.append("runtime parity failed")

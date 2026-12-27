@@ -1,6 +1,6 @@
 # Development plan – migrering av Säkerhetsgranskaren för IT-stöd
 
-**Målversion:** GPT Byggaren 1.5.0  
+**Historisk målversion:** GPT Byggaren 1.5.0  
 **Migrationstyp:** existing-project, behavior-preserving  
 **Modellrobusthet:** `stateful`
 
@@ -43,7 +43,7 @@ Inför Project ZIP, runtime contracts, delivery manifest, checksummor och releas
 
 Verifiera full regression, runtime parity, workflow parity, project hygiene och reproducerbar leverans. Genererad `dist/` ska inte vara persistent källmaterial när motsvarande CI/release-output är verifierad.
 
-## Aktuellt nästa steg
+## Historiskt nästa steg
 
 Alla migrationssteg 1–5 är klara och verifierade. Projektet är i maintenance-läge efter migreringen till GPT Byggaren 1.5.0.
 
@@ -60,3 +60,7 @@ Aktivera OpenAI Plugin som `equivalent_runtime_dependent` från samma canonical 
 - review-integrity kan inte hoppas över,
 - script-resurser kräver inte MCP-wrapper,
 - Plugin ingår i CI, release, checksums, delivery manifest och reproducibility.
+
+## Steg 7 – GPT Byggaren 1.7.1
+
+Migrera till sex aktiva distributionsmål, behåll en Skill, övergå till kanonisk separat rapport-Engine och behåll alla domänregressioner. Efter lokal verifiering återstår GitHub CI, release och värdacceptans. Se `migration-gpt-byggaren-1.7.1.md`.

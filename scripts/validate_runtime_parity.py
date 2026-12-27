@@ -6,11 +6,11 @@ ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 cfg=yaml.safe_load((ROOT/"gpt-project.yaml").read_text(encoding="utf-8"))
 parity=yaml.safe_load((ROOT/"runtime-parity.yaml").read_text(encoding="utf-8"))
-expected={"chatgpt_chat","claude_project","claude_skills","opencode","openai_plugin"}
+expected={"chatgpt_chat","claude_project","claude_skills","claude_plugin","opencode","openai_plugin"}
 categories={"behavior","capability","artifact","workspace_state","tool"}
 
 if set(parity.get("registered_runtimes",[]))!=expected:
-    errors.append("runtime parity must register all five runtimes")
+    errors.append("runtime parity must register all six runtimes")
 if set(parity.get("compared_categories",[]))!=categories:
     errors.append("runtime parity categories differ")
 
@@ -26,7 +26,7 @@ for rid in active:
     if p.get("suitability")!="ready" or p.get("active") is not True:
         errors.append(f"{rid}: parity assessment not ready/active")
 
-for rid in ("claude_project", "claude_skills"):
+for rid in ("claude_project", "claude_skills", "claude_plugin"):
     if candidates.get(rid, {}).get("suitability") != "reduced" or candidates.get(rid, {}).get("activate_by_default") is not True:
         errors.append(f"{rid}: project must declare active distribution with reduced host parity")
     p = parity.get("runtimes", {}).get(rid, {})
@@ -64,4 +64,4 @@ if errors:
     sys.exit(1)
 print("RUNTIME PARITY VALIDATION OK")
 print("active=chatgpt_chat,opencode,openai_plugin")
-print("active_with_host_limits=claude_project,claude_skills")
+print("active_with_host_limits=claude_project,claude_skills,claude_plugin")
